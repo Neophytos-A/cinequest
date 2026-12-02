@@ -3,22 +3,21 @@
 <template>
   <header>
     <div class="header">
-      <div class="logo">
-        <img
-          src="@/assets/images/cinema.svg"
-          alt="cinema-icon"
-          class="cinema-icon"
-        />
-        <h1>CineQuest</h1>
-      </div>
+      <a href="#" class="logo">
+        <img src="@/assets/images/cinema.svg" alt="" class="cinema-icon" />
+        <span class="brand-name"
+          >Cine<span class="brand-highlight">Q</span>uest</span
+        >
+      </a>
 
       <div class="header-actions">
-        <img
-          src="@/assets/images/search.svg"
-          alt="search-icon"
-          class="search-icon"
-        />
-        <img src="@/assets/images/menu.svg" alt="menu-icon" class="menu-icon" />
+        <button
+          type="button"
+          class="search-button"
+          aria-label="Search for movies"
+        >
+          <img src="@/assets/images/search.svg" alt="" class="search-icon" />
+        </button>
       </div>
     </div>
   </header>
@@ -29,25 +28,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5em 1em;
+  padding: 1.5em;
 }
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.8em;
+  text-decoration: none;
 }
-.logo h1 {
-  margin: 0;
+.logo .brand-name {
   font-size: 1.2rem;
   color: var(--primary-text);
+}
+.brand-highlight {
+  color: rgba(168, 85, 247, 1);
+  font-size: 1.5rem;
 }
 .header-actions {
   display: flex;
   align-items: center;
   gap: 1em;
 }
-.search-icon,
-.menu-icon {
+.search-icon {
   filter: brightness(0) invert(1);
   width: 24px;
   height: auto;
@@ -75,6 +77,29 @@
 
   100% {
     transform: scale(1);
+  }
+}
+.search-button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.search-button:hover,
+.search-button:focus-visible {
+  background-color: #272e3b;
+}
+.search-button:active {
+  background-color: #444c5c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-icon {
+    animation: none;
   }
 }
 </style>
