@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: none;
+  background-color: #13161d;
   border: none;
   border-radius: 50%;
   cursor: pointer;
