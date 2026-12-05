@@ -1,10 +1,12 @@
-<script setup></script>
+<script setup>
+import { Search, Cinema } from "@lucide/vue";
+</script>
 
 <template>
   <header>
     <div class="header">
       <a href="#" class="logo">
-        <img src="@/assets/images/cinema.svg" alt="" class="cinema-icon" />
+        <Cinema class="cinema-icon" :size="24" :stroke-width="2" />
         <span class="brand-name"
           >Cine<span class="brand-highlight">Q</span>uest</span
         >
@@ -16,7 +18,7 @@
           class="search-button"
           aria-label="Search for movies"
         >
-          <img src="@/assets/images/search.svg" alt="" class="search-icon" />
+          <Search :size="24" color="#fff" :stroke-width="2" />
         </button>
       </div>
     </div>
@@ -49,15 +51,8 @@
   align-items: center;
   gap: 1em;
 }
-.search-icon {
-  filter: brightness(0) invert(1);
-  width: 24px;
-  height: auto;
-}
 .cinema-icon {
-  width: 24px;
-  height: auto;
-
+  color: #a855f7;
   filter: brightness(0) saturate(100%) invert(45%) sepia(80%) saturate(2000%)
     hue-rotate(230deg) brightness(105%)
     drop-shadow(0 0 8px rgba(168, 85, 247, 0.7))
@@ -85,14 +80,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #13161d;
+  background-color: #2f3645;
   border: none;
   border-radius: 50%;
   cursor: pointer;
 }
 .search-button:hover,
 .search-button:focus-visible {
-  background-color: #272e3b;
+  background-color: #424e63;
 }
 .search-button:active {
   background-color: #444c5c;

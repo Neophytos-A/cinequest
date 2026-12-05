@@ -1,24 +1,26 @@
-<script setup></script>
+<script setup>
+import { House, Heart, Compass, BookmarkCheck } from "@lucide/vue";
+</script>
 
 <template>
   <nav aria-label="Main navigation">
     <a href="#">
-      <img src="@/assets/images/house.svg" alt="" />
+      <House :size="24" color="#fff" :stroke-width="2" />
       <span>Home</span>
     </a>
 
     <a href="#">
-      <img src="@/assets/images/compass.svg" alt="" />
+      <Compass :size="24" color="#fff" :stroke-width="2" />
       <span>Discover</span>
     </a>
 
     <a href="#">
-      <img src="@/assets/images/heart.svg" alt="" />
+      <Heart :size="24" color="#fff" :stroke-width="2" />
       <span>Favorites</span>
     </a>
 
     <a href="#">
-      <img src="@/assets/images/bookmark-check.svg" alt="" />
+      <BookmarkCheck :size="24" color="#fff" :stroke-width="2" />
       <span>Watchlist</span>
     </a>
   </nav>
@@ -44,15 +46,11 @@ a {
   flex: 1;
   align-items: center;
   text-decoration: none;
-  color: var(--secondary-text);
   gap: 0.5rem;
-}
-a img {
-  width: 24px;
-  filter: brightness(0) invert(1);
 }
 a span {
   font-size: 0.75rem;
   font-weight: 500;
+  color: #fff;
 }
 </style>
