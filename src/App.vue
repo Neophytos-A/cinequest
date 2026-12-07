@@ -1,12 +1,12 @@
 <script setup>
-import Header from "./components/Home/Header.vue";
-import HeroBanner from "./components/Home/HeroBanner.vue";
-import BottomNavigation from "./components/Home/BottomNavigation.vue";
+import HomeView from "./views/HomeView.vue";
+import Header from "./components/layout/Header.vue";
+import BottomNavigation from "./components/layout/BottomNavigation.vue";
 </script>
 
 <template>
   <Header />
-  <HeroBanner />
+  <HomeView />
   <BottomNavigation />
 </template>
 

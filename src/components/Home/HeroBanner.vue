@@ -1,27 +1,53 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
+import { Play, Plus } from "@lucide/vue";
+import sampleImage from "@/assets/images/lord_of_the_rings.jpeg";
 
 const featuredMovie = ref({
   id: 1,
   title: "The Lord of the Rings: The Hunt for Gollum",
-  overview: "A temporary movie description.",
+  overview:
+    "An epic journey of mystery, darkness, and adventure unfolds in a previously unexplored chapter of Tolkien’s legendary saga.",
   release_date: "2027-12-18",
-  backdrop_path: null,
+  backdrop_path: sampleImage,
+});
+
+const formattedDate = computed(() => {
+  if (!featuredMovie.value.release_date) {
+    return "TBA";
+  }
+  return new Date(featuredMovie.value.release_date).toLocaleDateString(
+    "en-US",
+    {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    },
+  );
 });
 </script>
 
 <template>
-  <main>
-    <section class="hero-section">
-      <h2>Coming Soon</h2>
-      <p class="title">{{ featuredMovie.title }}</p>
-      <p class="overview">{{ featuredMovie.overview }}</p>
-      <div class="buttons">
-        <button class="trailerBtn">▶ Watch Trailer</button>
-        <button class="watchlistBtn">+ Add to Watchlist</button>
-      </div>
-    </section>
-  </main>
+  <section
+    :style="{
+      '--movie-image': `url(${featuredMovie.backdrop_path})`,
+    }"
+    class="hero-section"
+  >
+    <span>Coming Soon</span>
+    <p class="release-date">{{ formattedDate }}</p>
+    <h2 class="title">{{ featuredMovie.title }}</h2>
+    <p class="overview">{{ featuredMovie.overview }}</p>
+    <div class="buttons">
+      <button class="trailer-button" type="button">
+        <Play size="18" fill="currentColor" :stroke-width="2" /> Watch Trailer
+      </button>
+      <button class="watchlist-button" type="button">
+        <Plus size="18" :stroke-width="3" /> Add to Watchlist
+      </button>
+    </div>
+  </section>
 </template>
 
 <style scoped>
@@ -29,15 +55,21 @@ const featuredMovie = ref({
   width: 100%;
   min-height: 500px;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url(@/assets/images/lord_of_the_rings.jpeg);
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.55) 50%,
+      rgba(0, 0, 0, 0.85) 100%
+    ),
+    var(--movie-image);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   padding: 0 1.5em;
+  padding-bottom: 2em;
   gap: 0.8em;
 }
 .hero-section h2,
@@ -45,12 +77,24 @@ const featuredMovie = ref({
   margin: 0;
   color: var(--white);
 }
-h2 {
-  font-size: 1.8rem;
+span {
+  color: var(--white);
+  background-color: rgba(168, 85, 247, 0.2);
+  align-self: flex-start;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.release-date {
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 .title {
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: 1.8rem;
+  font-weight: 700;
 }
 .overview {
   font-size: 0.9rem;
@@ -58,19 +102,47 @@ h2 {
 }
 .buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5em;
+  margin-top: 1em;
 }
-.trailerBtn,
-.watchlistBtn {
+.trailer-button {
+  color: black;
+}
+.trailer-button,
+.watchlist-button {
+  display: flex;
+  align-items: center;
   font-size: 0.9rem;
   font-weight: bold;
   padding: 1em;
-  border-radius: 5px;
+  border-radius: 8px;
+  gap: 0.5em;
   border: none;
   cursor: pointer;
+  transition: 0.2s ease;
 }
-.watchlistBtn {
+.watchlist-button {
   color: var(--white);
-  background-color: rgba(168, 85, 247, 1);
+  background-color: rgb(98, 36, 156);
+}
+.watchlist-button:hover {
+  color: rgb(98, 36, 156);
+  background-color: var(--white);
+  font-weight: bold;
+}
+.watchlist-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.trailer-button:hover {
+  background-color: black;
+  color: var(--white);
+}
+.trailer-button:focus-visible {
+  outline: 2px solid rgba(168, 85, 247, 1);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 </style>
