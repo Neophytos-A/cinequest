@@ -6,6 +6,8 @@
   --primary-text: #f8fafc;
   --secondary-text: #94a3b8;
   --white: #fff;
+
+  --bottom-nav-height: 100px;
 }
 
 * {
@@ -18,4 +20,10 @@
 html,
 body {
   background-color: var(--background);
+}
+
+main {
+  padding-bottom: calc(
+    var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)
+  );
 }

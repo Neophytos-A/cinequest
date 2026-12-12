@@ -1,14 +1,12 @@
 <script setup>
-import interstellarimage from "@/assets/images/interstellar.jpg";
 import { Star } from "@lucide/vue";
 
-const movie = {
-  id: 1,
-  image: interstellarimage,
-  title: "Interstellar",
-  release_year: 2014,
-  rating: 8.7,
-};
+defineProps({
+  movie: {
+    type: Object,
+    required: true,
+  },
+});
 </script>
 
 <template>
@@ -36,10 +34,11 @@ const movie = {
 .movie-card {
   display: flex;
   flex-direction: column;
-  width: 150px;
+  width: 120px;
   background-color: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
+  overflow: hidden;
 }
 .img-container {
   width: 100%;
@@ -64,7 +63,6 @@ const movie = {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 12px;
 }
 .movie-info {
   display: flex;
