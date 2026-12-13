@@ -48,6 +48,9 @@ defineProps({
   color: rgba(168, 85, 247, 1);
   text-decoration: none;
 }
+.view-all-link:active {
+  transform: scale(0.96);
+}
 .section-title {
   font-size: 1.1rem;
   color: var(--white);

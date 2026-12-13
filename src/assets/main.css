@@ -27,3 +27,8 @@ main {
     var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)
   );
 }
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}

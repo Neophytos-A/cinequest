@@ -76,6 +76,9 @@ defineProps({
   color: var(--white);
   font-weight: 600;
   line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   margin: 0;
 }
 .release-year {

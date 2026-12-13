@@ -77,6 +77,14 @@ const genres = [
   border: none;
   cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine) {
+  .viewAll-button:hover {
+    color: var(--white);
+  }
+}
+.viewAll-button:active {
+  transform: scale(0.96);
+}
 .genres {
   display: flex;
   align-items: center;

@@ -85,12 +85,17 @@ import { Search, Cinema } from "@lucide/vue";
   border-radius: 50%;
   cursor: pointer;
 }
-.search-button:hover,
+@media (hover: hover) and (pointer: fine) {
+  .search-button:hover {
+    background-color: #424e63;
+  }
+}
 .search-button:focus-visible {
   background-color: #424e63;
 }
 .search-button:active {
   background-color: #444c5c;
+  transform: scale(0.96);
 }
 @media (prefers-reduced-motion: reduce) {
   .cinema-icon {

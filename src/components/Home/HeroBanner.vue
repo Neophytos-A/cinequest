@@ -126,22 +126,28 @@ span {
   color: var(--white);
   background-color: rgb(98, 36, 156);
 }
-.watchlist-button:hover {
-  color: rgb(98, 36, 156);
-  background-color: var(--white);
-  font-weight: bold;
+@media (hover: hover) and (pointer: fine) {
+  .trailer-button:hover {
+    background-color: black;
+    color: var(--white);
+  }
+  .watchlist-button:hover {
+    color: rgb(98, 36, 156);
+    background-color: var(--white);
+    font-weight: bold;
+  }
 }
-.watchlist-button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-.trailer-button:hover {
-  background-color: black;
-  color: var(--white);
+.trailer-button:active,
+.watchlist-button:active {
+  transform: scale(0.96);
 }
 .trailer-button:focus-visible {
   outline: 2px solid rgba(168, 85, 247, 1);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.watchlist-button:focus-visible {
+  outline: 2px solid #fff;
   outline-offset: 4px;
   border-radius: 4px;
 }
