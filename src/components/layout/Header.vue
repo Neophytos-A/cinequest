@@ -1,25 +1,34 @@
 <script setup>
-import { Search, Cinema } from "@lucide/vue";
+import AppLogo from "./AppLogo.vue";
+import { Search } from "@lucide/vue";
 </script>
 
 <template>
   <header>
     <div class="header">
-      <a href="#" class="logo">
-        <Cinema class="cinema-icon" :size="24" :stroke-width="2" />
-        <span class="brand-name"
-          >Cine<span class="brand-highlight">Q</span>uest</span
-        >
-      </a>
+      <AppLogo />
 
       <div class="header-actions">
+        <!-- Mobile search -->
         <button
           type="button"
           class="search-button"
           aria-label="Search for movies"
+          aria-hidden="true"
         >
           <Search :size="24" color="#fff" :stroke-width="2" />
         </button>
+
+        <!-- Tablet and desktop search -->
+        <div class="search-container">
+          <Search :size="18" aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Search movies..."
+            aria-label="Search movies"
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </div>
   </header>
@@ -32,47 +41,10 @@ import { Search, Cinema } from "@lucide/vue";
   justify-content: space-between;
   padding: 1.5em;
 }
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  text-decoration: none;
-}
-.logo .brand-name {
-  font-size: 1.2rem;
-  color: var(--primary-text);
-}
-.brand-highlight {
-  color: rgba(168, 85, 247, 1);
-  font-size: 1.5rem;
-}
 .header-actions {
   display: flex;
   align-items: center;
   gap: 1em;
-}
-.cinema-icon {
-  color: #a855f7;
-  filter: brightness(0) saturate(100%) invert(45%) sepia(80%) saturate(2000%)
-    hue-rotate(230deg) brightness(105%)
-    drop-shadow(0 0 8px rgba(168, 85, 247, 0.7))
-    drop-shadow(0 0 18px rgba(168, 85, 247, 0.5));
-
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.15);
-  }
-
-  100% {
-    transform: scale(1);
-  }
 }
 .search-button {
   width: 44px;
@@ -97,9 +69,48 @@ import { Search, Cinema } from "@lucide/vue";
   background-color: #444c5c;
   transform: scale(0.96);
 }
-@media (prefers-reduced-motion: reduce) {
-  .cinema-icon {
-    animation: none;
+.search-container {
+  display: none;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .search-button {
+    display: none;
+  }
+  .search-container {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    width: 180px;
+    height: 40px;
+    color: var(--white);
+    background-color: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    gap: 0.5em;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .search-container:focus-within {
+    border-color: rgba(168, 85, 247, 1);
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+  }
+  .search-container input {
+    border: none;
+    background: none;
+    color: var(--white);
+    flex: 1;
+    min-width: 0;
+    outline: none;
+  }
+  .search-container input::placeholder {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+  }
+  .search-container svg {
+    flex-shrink: 0;
   }
 }
 </style>
