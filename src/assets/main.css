@@ -37,3 +37,9 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+@media (min-width: 768px) {
+  main {
+    padding-bottom: 0;
+  }
+}

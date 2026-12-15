@@ -70,4 +70,9 @@ a span {
   outline-offset: 4px;
   border-radius: 4px;
 }
+@media (min-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}
 </style>

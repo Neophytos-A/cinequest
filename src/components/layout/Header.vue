@@ -6,7 +6,7 @@ import { Search } from "@lucide/vue";
 <template>
   <header>
     <div class="header">
-      <AppLogo />
+      <AppLogo class="header-logo" />
 
       <div class="header-actions">
         <!-- Mobile search -->
@@ -14,9 +14,13 @@ import { Search } from "@lucide/vue";
           type="button"
           class="search-button"
           aria-label="Search for movies"
-          aria-hidden="true"
         >
-          <Search :size="24" color="#fff" :stroke-width="2" />
+          <Search
+            :size="24"
+            color="#fff"
+            :stroke-width="2"
+            aria-hidden="true"
+          />
         </button>
 
         <!-- Tablet and desktop search -->
@@ -26,7 +30,6 @@ import { Search } from "@lucide/vue";
             type="search"
             placeholder="Search movies..."
             aria-label="Search movies"
-            aria-hidden="true"
           />
         </div>
       </div>
@@ -82,7 +85,7 @@ import { Search } from "@lucide/vue";
     display: flex;
     align-items: center;
     padding: 10px;
-    width: 180px;
+    width: 240px;
     height: 40px;
     color: var(--white);
     background-color: var(--surface);
@@ -111,6 +114,12 @@ import { Search } from "@lucide/vue";
   }
   .search-container svg {
     flex-shrink: 0;
+  }
+  .header-logo {
+    display: none;
+  }
+  .header {
+    justify-content: flex-end;
   }
 }
 </style>

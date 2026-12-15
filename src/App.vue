@@ -2,12 +2,27 @@
 import Header from "./components/layout/Header.vue";
 import HomeView from "./views/HomeView.vue";
 import BottomNavigation from "./components/layout/BottomNavigation.vue";
+import Sidebar from "./components/layout/Sidebar.vue";
 </script>
 
 <template>
-  <Header />
-  <HomeView />
-  <BottomNavigation />
+  <div class="app-layout">
+    <Sidebar />
+
+    <div class="app-content">
+      <Header />
+      <HomeView />
+    </div>
+
+    <BottomNavigation />
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+@media (min-width: 768px) {
+  .app-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+</style>
