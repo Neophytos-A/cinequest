@@ -64,4 +64,24 @@ defineProps({
 .movie-card {
   flex-shrink: 0;
 }
+
+/* Tablet */
+@media (min-width: 768px) {
+  .movie-section {
+    padding: 1.5rem 1rem;
+    gap: 1.25rem;
+  }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .view-all-link {
+    font-size: 0.9rem;
+  }
+  .movie-list {
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x proximity;
+  }
+}
 </style>

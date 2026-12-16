@@ -39,6 +39,10 @@ defineProps({
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.movie-card:active {
+  transform: scale(0.96);
 }
 .img-container {
   width: 100%;
@@ -103,5 +107,26 @@ defineProps({
 .rating {
   font-size: 0.75rem;
   padding: 4px 6px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .movie-card {
+    width: 170px;
+    scroll-snap-align: start;
+  }
+  .movie-info {
+    padding: 0.75rem;
+    gap: 0.35rem;
+  }
+  .title {
+    font-size: 0.95rem;
+  }
+  .release-year {
+    font-size: 0.8rem;
+  }
+  .rating {
+    font-size: 0.8rem;
+  }
 }
 </style>

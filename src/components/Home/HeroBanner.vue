@@ -35,16 +35,22 @@ const formattedDate = computed(() => {
     }"
     class="hero-section"
   >
-    <span>Coming Soon</span>
+    <span class="coming-soon-badge">Coming Soon</span>
     <p class="release-date">{{ formattedDate }}</p>
     <h2 class="title">{{ featuredMovie.title }}</h2>
     <p class="overview">{{ featuredMovie.overview }}</p>
     <div class="buttons">
       <button class="trailer-button" type="button">
-        <Play size="18" fill="currentColor" :stroke-width="2" /> Watch Trailer
+        <Play
+          size="18"
+          fill="currentColor"
+          :stroke-width="2"
+          aria-hidden="true"
+        />
+        Watch Trailer
       </button>
       <button class="watchlist-button" type="button">
-        <Plus size="18" :stroke-width="3" /> Add to Watchlist
+        <Plus size="18" :stroke-width="3" aria-hidden="true" /> Add to Watchlist
       </button>
     </div>
   </section>
@@ -77,7 +83,7 @@ const formattedDate = computed(() => {
   margin: 0;
   color: var(--white);
 }
-span {
+.coming-soon-badge {
   color: var(--white);
   background-color: rgba(168, 85, 247, 0.2);
   align-self: flex-start;
@@ -108,19 +114,23 @@ span {
 }
 .trailer-button {
   color: black;
+  background-color: var(--white);
 }
 .trailer-button,
 .watchlist-button {
   display: flex;
   align-items: center;
   font-size: 0.9rem;
-  font-weight: bold;
+  font-weight: 600;
   padding: 1em;
   border-radius: 8px;
   gap: 0.5em;
   border: none;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 .watchlist-button {
   color: var(--white);
@@ -134,7 +144,6 @@ span {
   .watchlist-button:hover {
     color: rgb(98, 36, 156);
     background-color: var(--white);
-    font-weight: bold;
   }
 }
 .trailer-button:active,
@@ -150,5 +159,43 @@ span {
   outline: 2px solid #fff;
   outline-offset: 4px;
   border-radius: 4px;
+}
+@media (min-width: 768px) {
+  .hero-section {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0.9) 100%
+      ),
+      var(--movie-image);
+    min-height: 450px;
+    padding: 0 2rem 2rem;
+    background-position: center 30%;
+    border-radius: 16px;
+  }
+  .title {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    max-width: 90%;
+  }
+  .overview {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+  .release-date {
+    letter-spacing: 0.02em;
+  }
+  .buttons {
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .trailer-button,
+  .watchlist-button {
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+  }
 }
 </style>

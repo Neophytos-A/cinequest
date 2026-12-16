@@ -85,7 +85,7 @@ import { Search } from "@lucide/vue";
     display: flex;
     align-items: center;
     padding: 10px;
-    width: 240px;
+    width: 300px;
     height: 40px;
     color: var(--white);
     background-color: var(--surface);
@@ -119,7 +119,10 @@ import { Search } from "@lucide/vue";
     display: none;
   }
   .header {
-    justify-content: flex-end;
+    justify-content: center;
+  }
+  .header-actions {
+    margin-left: 0;
   }
 }
 </style>

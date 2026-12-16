@@ -19,6 +19,9 @@ import Sidebar from "./components/layout/Sidebar.vue";
 </template>
 
 <style scoped>
+.app-content {
+  min-width: 0;
+}
 @media (min-width: 768px) {
   .app-layout {
     display: grid;

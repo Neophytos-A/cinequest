@@ -4,7 +4,7 @@ import AppLogo from "./AppLogo.vue";
 
 <template>
   <aside class="sidebar">
-    <AppLogo />
+    <AppLogo class="sidebar-logo" />
 
     <nav class="sidebar-menu" aria-label="Main navigation">
       <h2 class="heading">Menu</h2>
@@ -32,6 +32,12 @@ import AppLogo from "./AppLogo.vue";
         <li><a href="#">Romance</a></li>
         <li><a href="#">Sci-fi</a></li>
         <li><a href="#">Thriller</a></li>
+        <li><a href="#">Mystery</a></li>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Family</a></li>
+        <li><a href="#">History</a></li>
+        <li><a href="#">Sport</a></li>
+        <li><a href="#">Musical</a></li>
         <li><a href="#">Animation</a></li>
       </ul>
     </nav>
@@ -45,24 +51,45 @@ import AppLogo from "./AppLogo.vue";
 
 /* Tablet */
 @media (min-width: 768px) {
+  .sidebar-logo {
+    min-height: 40px;
+    margin-bottom: 0.75rem;
+  }
   .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    align-self: start;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     width: 180px;
-    background-color: var(--surface);
+    background-color: var(--background);
     border-right: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1rem;
+    padding-top: 1.5rem;
     gap: 1.5rem;
   }
   .heading {
+    position: relative;
+    padding-bottom: 0.75rem;
+    width: fit-content;
     font-size: 0.75rem;
-    font-weight: 600;
-    color: #94a3b8;
-    margin-bottom: 0.5rem;
-    padding-left: 0.5rem;
+    font-weight: 800;
+    color: var(--white);
+    margin: 0 0 1rem 0;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin: 0;
+    padding-bottom: 0.5rem;
+  }
+  .heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(120, 54, 182);
   }
   ul {
     display: flex;
@@ -81,7 +108,7 @@ import AppLogo from "./AppLogo.vue";
     font-weight: 500;
     border-radius: 8px;
     border-left: 3px solid transparent;
-    color: var(--secondary-text);
+    color: #cbd5e1;
     background-color: transparent;
     text-decoration: none;
     letter-spacing: 0.02em;
@@ -103,8 +130,13 @@ import AppLogo from "./AppLogo.vue";
   }
   .sidebar nav a:focus-visible {
     outline: 2px solid rgba(168, 85, 247, 1);
-    outline-offset: 4px;
+    outline-offset: 2px;
     border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar nav a {
+      transition: none;
+    }
   }
 }
 </style>

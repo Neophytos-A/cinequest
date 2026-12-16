@@ -127,4 +127,9 @@ const genres = [
   outline-offset: 4px;
   border-radius: 4px;
 }
+@media (min-width: 768px) {
+  .genre-section {
+    display: none;
+  }
+}
 </style>
