@@ -125,4 +125,44 @@ import { Search } from "@lucide/vue";
     margin-left: 0;
   }
 }
+
+/* Desktop */
+@media (min-width: 1024px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(11, 15, 25, 0.65);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .header {
+    justify-content: flex-end;
+    padding: 1.5rem 2rem;
+  }
+  .search-container {
+    height: 44px;
+    border-radius: 16px;
+    padding: 0 1rem;
+    gap: 0.75rem;
+    transition:
+      width 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .search-container:focus-within {
+    width: 350px;
+  }
+  .search-container input {
+    font-size: 0.95rem;
+  }
+  .search-container input::placeholder {
+    font-size: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-container {
+      transition: none;
+    }
+  }
+}
 </style>

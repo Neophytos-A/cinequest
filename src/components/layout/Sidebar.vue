@@ -139,4 +139,15 @@ import AppLogo from "./AppLogo.vue";
     }
   }
 }
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .sidebar {
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+}
 </style>
