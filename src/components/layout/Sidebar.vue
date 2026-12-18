@@ -144,10 +144,40 @@ import AppLogo from "./AppLogo.vue";
 @media (min-width: 1024px) {
   .sidebar {
     scrollbar-width: none;
+    width: 240px;
+    padding: 1.5rem;
+    gap: 2rem;
   }
-
   .sidebar::-webkit-scrollbar {
     display: none;
+  }
+  .sidebar-logo {
+    min-height: 44px;
+    margin-bottom: 1.25rem;
+  }
+  .heading {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  .sidebar nav a {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+  .sidebar nav a:hover {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left-color: rgba(168, 85, 247, 0.4);
+  }
+  .sidebar nav a:active {
+    color: #a855f7;
+    background-color: rgba(168, 85, 247, 0.12);
+    border-left: 3px solid #a855f7;
+  }
+  .sidebar ul {
+    gap: 0.25rem;
   }
 }
 </style>

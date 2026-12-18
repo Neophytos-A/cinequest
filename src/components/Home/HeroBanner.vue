@@ -36,8 +36,8 @@ const formattedDate = computed(() => {
     class="hero-section"
   >
     <span class="coming-soon-badge">Coming Soon</span>
-    <p class="release-date">{{ formattedDate }}</p>
     <h2 class="title">{{ featuredMovie.title }}</h2>
+    <p class="release-date">{{ formattedDate }}</p>
     <p class="overview">{{ featuredMovie.overview }}</p>
     <div class="buttons">
       <button class="trailer-button" type="button">
@@ -81,7 +81,6 @@ const formattedDate = computed(() => {
 .hero-section h2,
 .hero-section p {
   margin: 0;
-  color: var(--white);
 }
 .coming-soon-badge {
   color: var(--white);
@@ -95,14 +94,17 @@ const formattedDate = computed(() => {
   letter-spacing: 1px;
 }
 .release-date {
+  color: #bfc5ce;
   font-size: 0.85rem;
   font-weight: 500;
 }
 .title {
+  color: var(--white);
   font-size: 1.8rem;
   font-weight: 700;
 }
 .overview {
+  color: #bfc5ce;
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -173,7 +175,6 @@ const formattedDate = computed(() => {
     min-height: 450px;
     padding: 0 2rem 2rem;
     background-position: center 30%;
-    border-radius: 16px;
   }
   .title {
     font-size: 2.2rem;
@@ -196,6 +197,80 @@ const formattedDate = computed(() => {
   .watchlist-button {
     min-height: 44px;
     padding: 0.75rem 1.25rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .trailer-button:hover {
+      background-color: black;
+      color: var(--white);
+    }
+    .watchlist-button:hover {
+      color: rgb(98, 36, 156);
+      background-color: var(--white);
+    }
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .hero-section {
+    background-image:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.7) 30%,
+        rgba(0, 0, 0, 0.3) 60%,
+        rgba(0, 0, 0, 0.1) 100%
+      ),
+      var(--movie-image);
+    min-height: 600px;
+    padding: 2.5rem 5rem;
+    background-position: center;
+    gap: 1rem;
+  }
+  .title {
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+    line-height: 1.15;
+    max-width: 550px;
+  }
+  .overview {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .release-date {
+    font-size: 0.9rem;
+  }
+  .coming-soon-badge {
+    color: #bf00ff;
+    background: none;
+    font-size: 1rem;
+    letter-spacing: 1.2px;
+    padding: 0;
+  }
+  .buttons {
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .trailer-button,
+  .watchlist-button {
+    font-size: 0.95rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .trailer-button:active,
+    .watchlist-button:active {
+      transform: none;
+    }
+    .trailer-button:hover {
+      color: black;
+      background-color: rgb(240, 224, 224);
+      transform: translateY(-3px);
+    }
+    .watchlist-button:hover {
+      color: var(--white);
+      background-color: rgb(64, 22, 104);
+      transform: translateY(-3px);
+    }
   }
 }
 </style>

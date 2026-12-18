@@ -28,4 +28,9 @@ import Sidebar from "./components/layout/Sidebar.vue";
     grid-template-columns: 180px minmax(0, 1fr);
   }
 }
+@media (min-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
 </style>

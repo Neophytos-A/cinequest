@@ -84,4 +84,28 @@ defineProps({
     scroll-snap-type: x proximity;
   }
 }
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .movie-section {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .view-all-link {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .movie-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.75rem;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
 </style>

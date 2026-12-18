@@ -129,4 +129,36 @@ defineProps({
     font-size: 0.8rem;
   }
 }
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .movie-card {
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .movie-card:hover {
+    border-color: rgba(168, 85, 247, 0.6);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15);
+    transform: translateY(-4px);
+  }
+  .img-container::after {
+    background: linear-gradient(
+      to bottom right,
+      rgba(0, 0, 0, 0.3) 0%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  }
+  .movie-info {
+    padding: 0.85rem 1rem;
+    gap: 0.4rem;
+  }
+  .title {
+    font-size: 1rem;
+  }
+  .release-year {
+    font-size: 0.85rem;
+  }
+}
 </style>
